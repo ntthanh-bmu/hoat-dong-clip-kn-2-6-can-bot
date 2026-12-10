@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Clip tình huống: Cân bột thuốc pha tiêm (Kiểm nghiệm thuốc)</title>
+    <style>
+      :root {
+        --bg: #dce9f2;
+        --bg-soft: #cfe0ee;
+        --surface: #ffffff;
+        --surface-2: #f2f7fa;
+        --ink: #1d2a33;
+        --ink-soft: #54666f;
+        --line: #b9cfe0;
+        --accent: #1f5c8b;
+        --accent-ink: #16405f;
+        --accent-soft: #dce9f2;
+        --teal: #0e7c6b;
+        --teal-soft: #e2f2ee;
+        --ok: #1c7a44;
+        --ok-bg: #e2f1e7;
+        --bad: #b03a2e;
+        --bad-bg: #fae7e4;
+        --warn-bg: #fdf3e0;
+        --shadow: 0 2px 10px rgba(31, 92, 139, .10);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #131e26;
+          --bg-soft: #1a2833;
+          --surface: #1f303d;
+          --surface-2: #273a48;
+          --ink: #ecf2f5;
+          --ink-soft: #a7bac5;
+          --line: #3d5567;
+          --accent: #8fb0c7;
+          --accent-ink: #b8d2e4;
+          --accent-soft: #22394c;
+          --teal: #6fc4b2;
+          --teal-soft: #1d3d36;
+          --ok: #7fd6a4;
+          --ok-bg: #1d3d2c;
+          --bad: #f0a196;
+          --bad-bg: #472723;
+          --warn-bg: #40351c;
+          --shadow: 0 2px 10px rgba(0, 0, 0, .35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.6;
+        font-size: 16px;
+      }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 0 16px 40px; }
+      .hero {
+        position: relative;
+        overflow: hidden;
+        margin: 0 -16px;
+        padding: 30px 20px 24px;
+        background: linear-gradient(160deg, var(--bg-soft), var(--bg) 78%);
+        border-bottom: 1px solid var(--line);
+      }
+      .hero .inner { position: relative; max-width: 880px; margin: 0 auto; }
+      .hero h1 {
+        margin: 0 0 6px;
+        font-size: clamp(1.45rem, 4.6vw, 2.1rem);
+        line-height: 1.25;
+        font-weight: 800;
+        letter-spacing: -.01em;
+      }
+      .hero .sub { margin: 0 0 12px; color: var(--ink-soft); font-size: 1.02rem; font-weight: 600; }
+      .hero .meta { display: flex; flex-wrap: wrap; gap: 8px; }
+      .hero .meta span {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 5px 12px;
+        font-size: .85rem;
+        color: var(--ink-soft);
+      }
+      section.act {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        padding: 22px 20px 24px;
+        margin-top: 22px;
+      }
+      section.act > h2 {
+        margin: 0 0 4px;
+        font-size: 1.28rem;
+        line-height: 1.35;
+        font-weight: 800;
+      }
+      .debai {
+        background: var(--teal-soft);
+        border-radius: 10px;
+        padding: 12px 14px;
+        margin: 10px 0 18px;
+        font-size: .97rem;
+      }
+      .debai strong { display: block; margin-bottom: 2px; color: var(--teal); font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; }
+      .debai p { margin: 0; }
+      video.clip {
+        display: block;
+        width: 100%;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        background: #000;
+      }
+      .clip-note { font-size: .9rem; color: var(--ink-soft); margin: 8px 0 0; }
+      .question-text {
+        background: var(--surface-2);
+        border-left: 4px solid var(--accent);
+        border-radius: 0 10px 10px 0;
+        padding: 12px 14px;
+        margin: 16px 0 0;
+        font-size: 1rem;
+      }
+      .question-text strong { color: var(--accent-ink); display: block; margin-bottom: 4px; }
+      .question-text p { margin: 0; }
+      textarea {
+        width: 100%;
+        font: inherit;
+        border: 1.5px solid var(--line);
+        border-radius: 10px;
+        padding: 10px 12px;
+        min-height: 140px;
+        resize: vertical;
+        background: var(--surface-2);
+        color: var(--ink);
+        margin-top: 16px;
+      }
+      textarea:focus { outline: 2px solid var(--teal); outline-offset: 1px; }
+      button {
+        font: inherit;
+        cursor: pointer;
+        border-radius: 10px;
+        border: 1px solid var(--accent);
+        background: var(--accent);
+        color: #fff;
+        padding: 10px 20px;
+        min-height: 44px;
+        font-weight: 700;
+      }
+      @media (prefers-color-scheme: dark) { button { color: #16242f; } }
+      button.ghost { background: transparent; color: var(--accent-ink); }
+      button:active { transform: translateY(1px); }
+      button:disabled { opacity: .55; cursor: default; }
+      .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+      .score-line { margin-top: 14px; font-weight: 700; display: none; }
+      .score-line.show { display: block; }
+      .hint-box { display: none; background: var(--warn-bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-top: 12px; font-size: .95rem; }
+      .hint-box.show { display: block; }
+      .hint-box strong { color: var(--teal); display: block; margin-bottom: 4px; }
+      .hint-box ul { margin: 4px 0 0; padding-left: 20px; }
+      .retry-reminder { display: none; background: var(--bad-bg); border: 2px solid var(--bad); border-radius: 10px; padding: 12px 14px; margin-top: 12px; font-size: .95rem; font-weight: 700; }
+      .retry-reminder.show { display: block; }
+      .model { display: none; margin-top: 14px; }
+      .model.show { display: block; }
+      .model .model-text {
+        background: var(--surface-2);
+        border-left: 4px solid var(--teal);
+        border-radius: 0 10px 10px 0;
+        padding: 12px 14px;
+        font-size: .96rem;
+      }
+      .model .model-text strong { color: var(--teal); display: block; margin-bottom: 4px; }
+      .model .model-text p { margin: 0 0 8px; }
+      .model .model-text p:last-child { margin-bottom: 0; }
+      .rubric { margin-top: 12px; }
+      .rubric p.rubric-title { font-weight: 700; margin: 0 0 6px; font-size: .95rem; }
+      .rubric label {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        padding: 9px 10px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        margin-bottom: 8px;
+        cursor: pointer;
+        min-height: 44px;
+        font-size: .95rem;
+      }
+      .rubric input[type="checkbox"] { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--accent); }
+      .rubric .pts { margin-left: auto; font-weight: 800; color: var(--teal); white-space: nowrap; }
+      .case-score { font-weight: 700; margin-top: 6px; }
+      .done-box {
+        display: none;
+        background: var(--ok-bg);
+        border-radius: 10px;
+        padding: 12px 14px;
+        margin-top: 14px;
+        font-size: .97rem;
+      }
+      .done-box.show { display: block; }
+      .done-box strong { color: var(--ok); }
+      footer.src { margin-top: 26px; color: var(--ink-soft); font-size: .88rem; text-align: center; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="hero">
+        <div class="inner">
+          <h1>Clip tình huống: Cân bột thuốc pha tiêm</h1>
+          <p class="sub">Bài 8 — Thuốc dạng rắn</p>
+          <div class="meta">
+            <span>Không tiếng · Có phụ đề</span>
+            <span>Clip: 70 giây · 8 khung hình</span>
+            <span>Thời lượng làm bài: khoảng 15 phút</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="act" id="c26b">
+        <h2>Xem clip, chỉ ra hai lỗi xử lý vỏ lọ và hướng dẫn lại cách cân</h2>
+        <div class="debai">
+          <strong>Đề bài</strong>
+          <p>Hãy xem hết clip dưới đây (clip không có tiếng, hãy đọc phụ đề), rồi viết câu trả lời vào ô bên dưới. Tình huống trong clip là giả định, không phải ca kiểm nghiệm thật.</p>
+        </div>
+
+        <video class="clip" id="clipVideo" controls preload="metadata" playsinline src="clip.mp4">
+          Trình duyệt của bạn không phát được video. Hãy tải clip về rồi mở bằng trình phát video trên máy.
+        </video>
+        <p class="clip-note">Clip dài 70 giây, gồm 8 khung hình: thẻ tiêu đề, 6 khung hội thoại và thẻ câu hỏi cuối clip. Bạn có thể xem lại clip nhiều lần trước khi trả lời.</p>
+
+        <div class="question-text">
+          <strong>Câu hỏi trong clip</strong>
+          <p>Hãy chỉ ra hai lỗi trong cách xử lý vỏ lọ của Dược sĩ cao đẳng, hướng dẫn lại cách cân đúng theo Phương pháp 3 và cho biết cách tính khối lượng thuốc và đánh giá kết quả.</p>
+        </div>
+
+        <textarea id="c26b-answer" aria-label="Bài viết của bạn" placeholder="Viết câu trả lời của bạn tại đây (5–7 câu): chỉ ra hai lỗi xử lý vỏ lọ, hướng dẫn lại cách cân đúng, nêu cách tính khối lượng thuốc và cách đánh giá kết quả…"></textarea>
+
+        <div class="btn-row">
+          <button type="button" id="c26b-grade">Kiểm tra</button>
+          <button type="button" id="c26b-reset" class="ghost">Làm lại</button>
+        </div>
+        <p class="score-line" id="c26b-score" role="status"></p>
+        <div class="hint-box" id="c26bHintBox" role="status"></div>
+        <div class="retry-reminder" id="c26bReminder" role="status">Bạn chỉ còn 1 lần làm lại. Hãy đọc kỹ lý thuyết trước khi làm lần 2 — chỉ khi làm đúng bạn mới hoàn thành nhiệm vụ Post-test của mình, vì vậy hãy tập trung làm bài.</div>
+
+        <div class="model" id="c26bModel">
+          <div class="model-text">
+            <strong>Đáp án mẫu</strong>
+            <p>Lỗi thứ nhất ở lần cân thứ nhất: Dược sĩ cao đẳng cân lọ còn nguyên nhãn và nút, không rửa sạch và làm khô bên ngoài lọ. Nhãn, nút và bụi bẩn làm khối lượng lần 1 cao hơn thực tế.</p>
+            <p>Lỗi thứ hai ở lần cân thứ hai: sau khi lấy hết thuốc ra, anh không lau sạch bột bám trong lọ, không rửa và sấy khô lọ mà cân ngay lọ còn ẩm và còn bột bám. Lọ còn ẩm và còn bột bám làm khối lượng vỏ cao hơn thực tế, nên khối lượng thuốc tính ra thấp hơn thực tế — vì vậy không thể kết luận khối lượng thuốc thấp hay lô không đồng đều.</p>
+            <p>Cách cân đúng: loại bỏ hết nhãn, rửa sạch và làm khô bên ngoài lọ, loại bỏ hết các nút nếu có, cân ngay khối lượng cả vỏ và thuốc. Lấy hết thuốc ra, dùng bông lau sạch, nếu cần rửa với nước, sau đó với ethanol 96% (TT), sấy ở 100 °C đến 105 °C trong 1 giờ; nếu vỏ không chịu được nhiệt độ này thì làm khô ở nhiệt độ thích hợp tới khối lượng không đổi, để nguội trong bình hút ẩm và cân.</p>
+            <p>Khối lượng thuốc bằng hiệu số giữa hai lần cân. Làm tương tự với 19 đơn vị khác lấy ngẫu nhiên (tổng 20 lọ), tính khối lượng trung bình của thuốc và đánh giá theo Bảng 2.2 như Phương pháp 1: với thuốc bột để pha tiêm, giới hạn là 10% so với khối lượng trung bình — không có quá 2 đơn vị nằm ngoài giới hạn và không đơn vị nào vượt gấp đôi giới hạn đó.</p>
+          </div>
+          <div class="rubric">
+            <p class="rubric-title">Tự chấm theo 3 tiêu chí (tối đa 10 điểm):</p>
+            <label><input type="checkbox" data-pts="3"><span>Xử lý vỏ trước lần cân thứ nhất: loại bỏ hết nhãn, rửa sạch và làm khô bên ngoài lọ, bỏ hết nút rồi cân ngay khối lượng cả vỏ và thuốc.</span><span class="pts">3 điểm</span></label>
+            <label><input type="checkbox" data-pts="4"><span>Xử lý vỏ trước lần cân thứ hai: lau sạch bằng bông, nếu cần rửa với nước rồi ethanol 96%, sấy ở 100 °C đến 105 °C trong 1 giờ (hoặc làm khô tới khối lượng không đổi nếu vỏ không chịu nhiệt), để nguội trong bình hút ẩm rồi cân.</span><span class="pts">4 điểm</span></label>
+            <label><input type="checkbox" data-pts="3"><span>Cách tính và đánh giá: khối lượng thuốc bằng hiệu số hai lần cân; làm tương tự 19 lọ khác (tổng 20 lọ), tính khối lượng trung bình và đánh giá theo Bảng 2.2 với giới hạn 10%.</span><span class="pts">3 điểm</span></label>
+          </div>
+          <p class="case-score">Điểm tự chấm: <span class="cs-val">0</span>/10</p>
+        </div>
+
+        <div class="done-box" id="c26bDone">
+          <strong>Bạn đã hoàn thành clip tình huống.</strong><br>
+          Mẹo học: khi cân bột pha tiêm, hãy xử lý vỏ lọ đúng trước mỗi lần cân, tính khối lượng thuốc từ hai lần cân, rồi đánh giá kết quả theo bảng quy định.
+        </div>
+      </section>
+
+      <footer class="src">Tình huống trong clip là giả định, không dùng dữ liệu kiểm nghiệm thật.</footer>
+    </div>
+
+    <script>
+      (function () {
+        function fold(s) {
+          return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+            .replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
+        }
+        // All four keyword groups must be present at once (diacritic-insensitive):
+        // (1) "nhan" + "nut" — the first-weighing error (label and cap left on);
+        // (2) "lau"+"sach" or "binh hut am" or "say" — correct vial handling
+        // before the second weighing; (3) "hieu so" + "trung binh" — drug mass
+        // from the two weighings and the mean; (4) "10%" (or "10 %") or
+        // "bang 2.2" — the evaluation limit.
+        function evaluate(raw) {
+          var t = fold(raw);
+          var e1 = t.indexOf("nhan") !== -1 && t.indexOf("nut") !== -1;
+          var e2 = (t.indexOf("lau") !== -1 && t.indexOf("sach") !== -1)
+            || t.indexOf("binh hut am") !== -1 || t.indexOf("say") !== -1;
+          var e3 = t.indexOf("hieu so") !== -1 && t.indexOf("trung binh") !== -1;
+          var e4 = t.indexOf("10%") !== -1 || t.indexOf("10 %") !== -1
+            || t.indexOf("bang 2.2") !== -1;
+          return { e1: e1, e2: e2, e3: e3, e4: e4,
+                   ok: e1 && e2 && e3 && e4 };
+        }
+        var attempt = 1;
+        var redoUsed = false;
+        var done = false;
+        var ta = document.getElementById("c26b-answer");
+        var scoreEl = document.getElementById("c26b-score");
+        var hintBox = document.getElementById("c26bHintBox");
+        var reminder = document.getElementById("c26bReminder");
+        var model = document.getElementById("c26bModel");
+        var doneBox = document.getElementById("c26bDone");
+        var gradeBtn = document.getElementById("c26b-grade");
+        var resetBtn = document.getElementById("c26b-reset");
+
+        gradeBtn.addEventListener("click", function () {
+          if (done) return;
+          var r = evaluate(ta.value);
+          if (r.ok) {
+            done = true;
+            scoreEl.textContent = "Kết quả: bài viết của bạn đã đủ ý — đã chỉ ra đúng hai lỗi xử lý vỏ lọ, hướng dẫn lại cách cân đúng và nêu đúng cách tính khối lượng thuốc cùng cách đánh giá kết quả.";
+            scoreEl.classList.add("show");
+            hintBox.classList.remove("show");
+            reminder.classList.remove("show");
+            model.classList.add("show");
+            doneBox.classList.add("show");
+            gradeBtn.disabled = true;
+            resetBtn.disabled = true;
+            return;
+          }
+          if (attempt === 1) {
+            attempt = 2;
+            scoreEl.textContent = "Kết quả: bài viết của bạn còn thiếu ý. Hãy đọc gợi ý ôn tập dưới đây rồi làm lại lần 2.";
+            scoreEl.classList.add("show");
+            hintBox.innerHTML = "<strong>Gợi ý ôn tập</strong><ul><li>Ôn lại cách xử lý vỏ lọ trước lần cân thứ nhất: nhãn, nút và bên ngoài lọ.</li><li>Ôn lại cách làm sạch và làm khô vỏ lọ trước lần cân thứ hai.</li><li>Ôn lại cách tính khối lượng thuốc từ hai lần cân và cách đánh giá kết quả theo bảng quy định.</li></ul>";
+            hintBox.classList.add("show");
+            reminder.classList.add("show");
+          } else {
+            done = true;
+            scoreEl.textContent = "Kết quả: bài viết của bạn còn thiếu ý. Hãy đọc kỹ đáp án mẫu dưới đây và đối chiếu với bài viết của mình.";
+            scoreEl.classList.add("show");
+            hintBox.classList.remove("show");
+            reminder.classList.remove("show");
+            model.classList.add("show");
+            gradeBtn.disabled = true;
+            resetBtn.disabled = true;
+          }
+        });
+        resetBtn.addEventListener("click", function () {
+          if (redoUsed || done) return;
+          redoUsed = true;
+          ta.value = "";
+          scoreEl.classList.remove("show");
+          scoreEl.textContent = "";
+          hintBox.classList.remove("show");
+          hintBox.innerHTML = "";
+          reminder.classList.remove("show");
+          this.disabled = true;
+          this.textContent = "Đã dùng 1 lần làm lại";
+        });
+        function refreshScore() {
+          var s = 0;
+          document.querySelectorAll("#c26bModel input[type=checkbox]").forEach(function (cb) {
+            if (cb.checked) s += parseInt(cb.getAttribute("data-pts"), 10);
+          });
+          document.querySelector("#c26bModel .cs-val").textContent = s;
+        }
+        document.querySelectorAll("#c26bModel input[type=checkbox]").forEach(function (cb) {
+          cb.addEventListener("change", refreshScore);
+        });
+      })();
+    </script>
+  </body>
+</html>
